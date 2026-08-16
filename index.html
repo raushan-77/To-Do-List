@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>My To-Do List</h1>
+            <p class="subtitle">Plan your day. Stay productive.</p>
+        </div>
+        <button id="darkModeBtn" class="dark-mode-btn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="main-input">
+        <input type="text" id="taskInput" placeholder="Enter your task">
+        <button id="addButton"><i class="fa-solid fa-plus"></i> Add</button>
+    </div>
+
+    <div class="task-options">
+        <div>
+            <label>Category</label>
+            <select id="categoryInput">
+                <option>General</option>
+                <option>Study</option>
+                <option>Work</option>
+                <option>Personal</option>
+                <option>Shopping</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Priority</label>
+            <select id="priorityInput">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Due Date</label>
+            <input type="date" id="dueDateInput">
+        </div>
+    </div>
+
+    <input type="text" id="searchInput" placeholder="Search tasks...">
+
+    <div class="filter-buttons">
+        <button id="allBtn">All</button>
+        <button id="completedBtn">Completed</button>
+        <button id="pendingBtn">Pending</button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <div class="counter-container">
+        <div class="counter-card completed-card">
+            <h3 id="completedCount">✔ Completed : 0</h3>
+        </div>
+        <div class="counter-card pending-card">
+            <h3 id="pendingCount">⏳ Pending : 0</h3>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Popup -->
+<div id="deletePopup" class="popup">
+    <div class="popup-content">
+        <div class="popup-icon delete-icon">
+            <i class="fa-solid fa-trash"></i>
+        </div>
+        <h2>Delete Task?</h2>
+        <p>Are you sure you want to delete this task?</p>
+        <button id="cancelDelete">Cancel</button>
+        <button id="confirmDelete">Delete</button>
+    </div>
+</div>
+
+<!-- Edit Popup -->
+<div id="editPopup" class="popup">
+    <div class="popup-content edit-popup">
+        <h2>Edit Task</h2>
+
+        <input type="text" id="editTaskInput" placeholder="Task name">
+
+        <label>Category</label>
+        <select id="editCategoryInput">
+            <option>General</option>
+            <option>Study</option>
+            <option>Work</option>
+            <option>Personal</option>
+            <option>Shopping</option>
+        </select>
+
+        <label>Priority</label>
+        <select id="editPriorityInput">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+
+        <label>Due Date</label>
+        <input type="date" id="editDueDateInput">
+
+        <div class="popup-buttons">
+            <button id="cancelEdit">Cancel</button>
+            <button id="confirmEdit">Save Changes</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    padding:40px 0;
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    background:
+    radial-gradient(circle at 15% 20%,rgba(139,92,246,.45),transparent 28%),
+    radial-gradient(circle at 85% 15%,rgba(59,130,246,.35),transparent 30%),
+    radial-gradient(circle at 75% 85%,rgba(6,182,212,.25),transparent 30%),
+    linear-gradient(135deg,#0f172a,#1e1b4b 45%,#111827);
+    transition:.4s;
+}
+
+.container{
+    width:660px;
+    max-width:92%;
+    margin:auto;
+    padding:30px;
+    background:linear-gradient(145deg,#DDD6FE,#C4B5FD 60%,#A78BFA);
+    border-radius:26px;
+    border:2px solid rgba(255,255,255,.45);
+    box-shadow:0 30px 80px rgba(0,0,0,.35);
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+h1{
+    text-align:center;
+    font-size:40px;
+    margin:0;
+    background:linear-gradient(90deg,#5b21b6,#2563eb);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+    margin:7px 0 0;
+    text-align:center;
+    color:#5B4B8A;
+    font-size:15px;
+}
+
+.dark-mode-btn{
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:50%;
+    background:rgba(255,255,255,.55);
+    color:#4c1d95;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.main-input{
+    display:flex;
+    gap:8px;
+}
+
+input[type="text"],select,input[type="date"]{
+    width:100%;
+    padding:11px;
+    font-size:15px;
+    border:1px solid rgba(124,58,237,.18);
+    border-radius:9px;
+    outline:none;
+    background:rgba(255,255,255,.9);
+}
+
+#addButton{
+    padding:10px 20px;
+    background:linear-gradient(135deg,#7C3AED,#6366F1);
+    color:white;
+    border:0;
+    border-radius:8px;
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+#addButton:hover,
+#allBtn:hover,#completedBtn:hover,#pendingBtn:hover{
+    transform:translateY(-2px);
+}
+
+.task-options{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+    margin:15px 0;
+}
+
+.task-options label,.edit-popup label{
+    display:block;
+    margin-bottom:5px;
+    font-size:12px;
+    font-weight:bold;
+    color:#51427c;
+}
+
+#searchInput{margin:5px 0 15px}
+
+.filter-buttons{
+    display:flex;
+    gap:7px;
+    margin-bottom:25px;
+}
+
+#allBtn,#completedBtn,#pendingBtn{
+    padding:9px 15px;
+    background:linear-gradient(135deg,#7C3AED,#6366F1);
+    color:white;
+    border:0;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+#taskList{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+#taskList li{
+    background:rgba(255,255,255,.78);
+    margin-bottom:15px;
+    padding:15px 18px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border:1px solid rgba(255,255,255,.55);
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+    transition:.3s;
+}
+
+#taskList li:hover{
+    transform:translateY(-5px);
+    box-shadow:0 20px 35px rgba(0,0,0,.18);
+}
+
+#taskList input[type="checkbox"]{
+    width:20px;
+    height:20px;
+    accent-color:#7C3AED;
+}
+
+.task-info{
+    flex:1;
+    min-width:0;
+}
+
+.task-text{
+    display:block;
+    font-size:17px;
+    font-weight:600;
+    color:#333;
+    margin-bottom:8px;
+    word-break:break-word;
+}
+
+.task-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+}
+
+.badge{
+    padding:4px 8px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.category-badge{
+    background:#EDE9FE;
+    color:#5B21B6;
+}
+
+.priority-low{
+    background:#DCFCE7;
+    color:#166534;
+}
+
+.priority-medium{
+    background:#FEF3C7;
+    color:#92400E;
+}
+
+.priority-high,.overdue-badge{
+    background:#FEE2E2;
+    color:#991B1B;
+}
+
+.due-badge{
+    background:#DBEAFE;
+    color:#1D4ED8;
+}
+
+#taskList button{
+    width:40px;
+    height:40px;
+    border:0;
+    border-radius:50%;
+    cursor:pointer;
+    color:white;
+}
+
+.edit-btn{
+    background:#ffc107;
+    color:black!important;
+}
+
+.delete-btn{
+    background:#dc3545;
+}
+
+.counter-container{
+    display:flex;
+    gap:15px;
+    margin-top:30px;
+}
+
+.counter-card{
+    flex:1;
+    padding:15px;
+    text-align:center;
+    border-radius:10px;
+    color:white;
+    box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+
+.completed-card{background:#28a745}
+.pending-card{background:#dc3545}
+
+.counter-card h3{margin:0}
+
+.popup{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.65);
+    backdrop-filter:blur(5px);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.popup-content{
+    background:linear-gradient(145deg,#F5F3FF,#DDD6FE);
+    padding:28px;
+    border-radius:20px;
+    width:380px;
+    max-width:90%;
+    text-align:center;
+    box-shadow:0 25px 60px rgba(0,0,0,.35);
+}
+
+.popup-content h2{color:#312E81}
+
+.popup-buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:20px;
+}
+
+.popup-buttons button{
+    padding:10px 18px;
+    border:0;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+#cancelDelete,#cancelEdit{
+    background:#64748B;
+    color:white;
+}
+
+#confirmDelete{
+    background:#dc3545;
+    color:white;
+}
+
+#confirmEdit{
+    background:#7C3AED;
+    color:white;
+}
+
+.edit-popup{text-align:left}
+.edit-popup h2{text-align:center}
+.edit-popup input,.edit-popup select{margin-bottom:5px}
+
+body.dark-mode{
+    background:linear-gradient(135deg,#020617,#111827,#0f172a);
+}
+
+body.dark-mode .container{
+    background:linear-gradient(145deg,#1E1B4B,#312E81,#4338CA);
+}
+
+body.dark-mode h1{
+    background:linear-gradient(90deg,#C4B5FD,#93C5FD);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+body.dark-mode .subtitle,
+body.dark-mode .task-options label{
+    color:#C4B5FD;
+}
+
+body.dark-mode input[type="text"],
+body.dark-mode select,
+body.dark-mode input[type="date"]{
+    background:#111827;
+    color:#eee;
+}
+
+body.dark-mode #taskList li{
+    background:rgba(30,27,75,.8);
+}
+
+body.dark-mode .task-text{
+    color:#eee;
+}
+
+body.dark-mode .popup-content{
+    background:linear-gradient(145deg,#1E1B4B,#312E81);
+}
+
+@media(max-width:700px){
+    .container{padding:22px}
+    h1{font-size:32px}
+    .task-options{grid-template-columns:1fr}
+    .main-input{flex-direction:column}
+    #addButton{width:100%}
+    .counter-container{flex-direction:column}
+}
