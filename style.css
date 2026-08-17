@@ -37,6 +37,7 @@ h1{
     margin:0;
     background:linear-gradient(90deg,#5b21b6,#2563eb);
     -webkit-background-clip:text;
+    background-clip: text;
     -webkit-text-fill-color:transparent;
 }
 
@@ -307,6 +308,7 @@ body.dark-mode .container{
 body.dark-mode h1{
     background:linear-gradient(90deg,#C4B5FD,#93C5FD);
     -webkit-background-clip:text;
+    background-clip: text;
     -webkit-text-fill-color:transparent;
 }
 
